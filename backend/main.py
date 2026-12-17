@@ -111,6 +111,14 @@ app.include_router(story_routes.router)
 
 
 
+
+@app.get("/.well-known/acme-challenge/{token}")
+async def acme_challenge(token: str):
+    # Render places the challenge file in the static directory or expects a raw return
+    # This prevents the 404s during auto-renewal
+    from fastapi.responses import PlainTextResponse
+    return PlainTextResponse("")
+
 @app.get("/api/health")
 def health():
     try:
